@@ -2,7 +2,7 @@
 
 SPA de gestión de tareas construida con React + TypeScript. Permite registrarse, iniciar sesión, administrar tareas en tiempo real (persistidas en Firestore, visibles solo para su dueño) y recibir un resumen por email enviado con AWS SES desde una función serverless.
 
-**URL de producción:** `https://<tu-proyecto>.vercel.app` *(completar después del deploy)*
+**URL de producción:** `https://task-manager-pi4.vercel.app`
 **Repositorio:** `https://github.com/lopezeze/task-manager-pi4`
 
 ## Stack

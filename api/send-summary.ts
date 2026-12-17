@@ -1,6 +1,5 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
-import { buildSummary } from '../src/utils/summary';
-import { parseTasksPayload, verifyFirebaseToken } from './_summaryEmail';
+import { buildSummary, parseTasksPayload, verifyFirebaseToken } from './_summaryEmail';
 
 // Tipos mínimos de los objetos req/res de Vercel (evita depender de @vercel/node)
 interface ApiRequest {

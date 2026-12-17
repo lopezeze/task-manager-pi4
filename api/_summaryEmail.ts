@@ -1,4 +1,38 @@
-import type { SummaryTask } from '../src/utils/summary';
+export interface SummaryTask {
+  title: string;
+  description?: string;
+  completed: boolean;
+}
+
+export interface TaskSummary {
+  total: number;
+  completed: number;
+  pending: number;
+  text: string;
+}
+
+export function buildSummary(tasks: SummaryTask[]): TaskSummary {
+  const total = tasks.length;
+  const completed = tasks.filter((task) => task.completed).length;
+  const pending = total - completed;
+
+  const detail = tasks.length
+    ? tasks.map((task) => `- [${task.completed ? 'x' : ' '}] ${task.title}`)
+    : ['(no tenés tareas cargadas)'];
+
+  const text = [
+    'Resumen de tus tareas',
+    '',
+    `Total: ${total}`,
+    `Completadas: ${completed}`,
+    `Pendientes: ${pending}`,
+    '',
+    'Detalle:',
+    ...detail,
+  ].join('\n');
+
+  return { total, completed, pending, text };
+}
 
 export const MAX_TASKS = 500;
 const TITLE_MAX = 120;
